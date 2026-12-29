@@ -1,24 +1,127 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Discover curated UK skincare, makeup and haircare in Sri Lanka.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="Discover a considered edit of British skincare, makeup and haircare, curated for Sri Lanka. Maison Belle: British Beauty, Beautifully Curated.">
+  <link rel="icon" href="data:,">
   <title>Maison Belle — British Beauty, Beautifully Curated</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="announcement">A LITTLE LUXURY, DELIVERED TO YOUR DOOR · SRI LANKA</div>
-  <header class="header"><a class="wordmark" href="#home">MAISON <i>BELLE</i><small>BRITISH BEAUTY EDIT</small></a><nav><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button><button class="cart-button" id="cartOpen">Bag <span id="cartCount">0</span></button><button class="menu-button" id="menuButton" aria-label="Open menu">☰</button></header>
+  <div class="announcement-bar">
+    <span>THE BEAUTY EDIT, DELIVERED ISLANDWIDE</span>
+    <span class="announcement-divider">✦</span>
+    <span>COMPLIMENTARY DELIVERY ON ORDERS OVER <span data-free-delivery-threshold></span></span>
+  </div>
+  <header class="site-header" id="top">
+    <div class="header-main">
+      <button class="icon-button mobile-menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><span class="icon-menu" aria-hidden="true"></span></button>
+      <button class="icon-button search-open" id="searchOpen" type="button" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="search-label">Search</span></button>
+      <a class="wordmark" href="#home" aria-label="Maison Belle home"><span>MAISON <i>BELLE</i></span><small>BRITISH BEAUTY, BEAUTIFULLY CURATED</small></a>
+      <div class="header-actions">
+        <a class="icon-button account-link" href="#footer" aria-label="Contact Maison Belle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg></a>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+        <button class="icon-button wishlist-open" id="wishlistOpen" type="button" aria-label="View wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.7c0 5-8.5 10.1-8.5 10.1S3.5 13.7 3.5 8.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 8.5 1.4Z"></path></svg><span class="wishlist-count" id="wishlistCount">0</span></button>
+        <button class="icon-button bag-open" id="cartOpen" type="button" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l1 12H4l1-12Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="bag-label">Bag</span><span class="bag-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <button class="nav-search-button" id="mobileSearchOpen" type="button">Search products ⌕</button>
+      <a href="#home">Home</a><a href="#offers">Offers</a>
+      <div class="nav-item has-mega"><a href="#shop">Shop all</a><div class="mega-menu"><div><span class="mega-kicker">SHOP BY CATEGORY</span><a href="#shop" data-category-link="Skincare">Skincare</a><a href="#shop" data-category-link="Makeup">Makeup</a><a href="#shop" data-category-link="Haircare">Haircare</a><a href="#shop" data-category-link="Body Care">Body care</a><a href="#shop" data-category-link="Accessories">Beauty accessories</a></div><div class="mega-feature"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=550&q=80" alt="" loading="lazy"><span>Your daily ritual, elevated.</span><a href="#shop">EXPLORE THE EDIT ↗</a></div></div></div>
+      <a href="#shop" data-category-link="Skincare">Skincare</a><a href="#shop" data-category-link="Makeup">Makeup</a><a href="#shop" data-category-link="Haircare">Haircare</a><a href="#shop" data-category-link="Body Care">Body care</a>
+      <div class="nav-item has-mega"><a href="#brands">Brands</a><div class="mega-menu brand-menu"><div><span class="mega-kicker">DISCOVER OUR BRANDS</span><a href="#shop" data-brand-link="The Ordinary">The Ordinary</a><a href="#shop" data-brand-link="CeraVe">CeraVe</a><a href="#shop" data-brand-link="L'Oréal Paris">L'Oréal Paris</a><a href="#shop" data-brand-link="Aveeno">Aveeno</a><a href="#shop" data-brand-link="e.l.f.">e.l.f.</a></div><div><span class="mega-kicker">THE BELLE EDIT</span><p>A thoughtful selection of much-loved names and everyday discoveries.</p><a href="#shop">SHOP ALL BRANDS ↗</a></div></div></div>
+      <a href="#new-arrivals">New arrivals</a><a href="#best-sellers">Best sellers</a>
+    </nav>
+    <div class="search-panel" id="searchPanel" hidden><label for="searchInput">What are you looking for?</label><div class="search-field"><input id="searchInput" type="search" placeholder="Search products, brands, categories…" autocomplete="off"><button type="button" id="searchClose" aria-label="Close search">✕</button></div><p>Search results appear in the collection below.</p></div>
+  </header>
   <main id="home">
-    <section class="hero"><div class="hero-copy"><p class="eyebrow">THE UK BEAUTY EDIT</p><h1>Everyday beauty.<br><em>Extraordinary</em> care.</h1><p class="hero-text">A considered collection of skincare, makeup and haircare favourites from the UK — brought closer to home.</p><a class="dark-button" href="#shop">DISCOVER THE COLLECTION <span>↗</span></a><div class="hero-note">CURATED IN THE UK · AVAILABLE IN SRI LANKA</div></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1200&q=85" alt="Elegant skincare bottles and beauty products"></div><div class="hero-stamp">A MORE<br>BEAUTIFUL<br>ROUTINE</div></section>
-    <section class="benefits"><div>✧ &nbsp; UK BEAUTY FAVOURITES</div><div>✧ &nbsp; CURATED WITH CARE</div><div>✧ &nbsp; ISLANDWIDE DELIVERY</div></section>
-    <section class="shop section" id="shop"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>favourite.</em></h2></div><p>Thoughtful essentials for your daily ritual.</p></div><div class="filters"><button class="filter active" data-filter="All">All products</button><button class="filter" data-filter="Skincare">Skincare</button><button class="filter" data-filter="Makeup">Makeup</button><button class="filter" data-filter="Haircare">Haircare</button></div><div class="product-grid" id="productGrid"></div></section>
-    <section class="story section" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Minimal beauty and skincare display"></div><div class="story-copy"><p class="eyebrow">A NOTE FROM US</p><h2>Good beauty<br>is <em>personal.</em></h2><p>We believe the little things in your routine should feel special. Our aim is to bring you a carefully selected range of UK beauty favourites, with clear product details and friendly local service.</p><p class="signature">Beauty, with intention.</p></div></section>
-    <section class="newsletter" id="contact"><p class="eyebrow">LET'S KEEP IN TOUCH</p><h2>Your next favourite<br>is just around the corner.</h2><p>Questions about a product? We would love to help.</p><a class="light-button" id="contactWhatsApp" href="#">CHAT WITH US ON WHATSAPP ↗</a></section>
+    <section class="hero-slider" aria-label="Featured collections">
+      <article class="hero-slide is-active" data-slide="0" style="--hero-image:url('https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=2000&q=85')">
+        <div class="hero-content"><p class="eyebrow">A MORE BEAUTIFUL ROUTINE</p><h1>Discover<br>British <em>beauty.</em></h1><p class="hero-description">The beauty names you love, thoughtfully brought together for your everyday rituals.</p><a href="#shop" class="button button-dark">DISCOVER THE EDIT <span>↗</span></a><span class="hero-caption">CURATED WITH CARE · DELIVERED ACROSS SRI LANKA</span></div>
+      </article>
+      <article class="hero-slide" data-slide="1" style="--hero-image:url('https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=2000&q=85')">
+        <div class="hero-content"><p class="eyebrow">SKIN, THOUGHTFULLY CARED FOR</p><h1>Your skin.<br>Your <em>ritual.</em></h1><p class="hero-description">Meet considered skincare essentials for a routine that feels as good as it looks.</p><a href="#shop" class="button button-dark" data-hero-category="Skincare">SHOP SKINCARE <span>↗</span></a><span class="hero-caption">A CONSIDERED EDIT OF EVERYDAY ESSENTIALS</span></div>
+      </article>
+      <article class="hero-slide" data-slide="2" style="--hero-image:url('https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=2000&q=85')">
+        <div class="hero-content"><p class="eyebrow">A LITTLE SOMETHING LOVELY</p><h1>Beauty in<br><em>every detail.</em></h1><p class="hero-description">Find your finishing touches, from effortless colour to the little luxuries you reach for daily.</p><a href="#shop" class="button button-dark" data-hero-category="Makeup">EXPLORE MAKEUP <span>↗</span></a><span class="hero-caption">YOUR FAVOURITE BEAUTY, A LITTLE CLOSER TO HOME</span></div>
+      </article>
+      <button class="slider-arrow slider-prev" id="slidePrev" type="button" aria-label="Previous slide">←</button><button class="slider-arrow slider-next" id="slideNext" type="button" aria-label="Next slide">→</button>
+      <div class="slider-dots" role="group" aria-label="Choose a featured slide"><button class="slider-dot is-active" type="button" aria-label="Show slide 1" data-slide-to="0"></button><button class="slider-dot" type="button" aria-label="Show slide 2" data-slide-to="1"></button><button class="slider-dot" type="button" aria-label="Show slide 3" data-slide-to="2"></button></div>
+      <span class="hero-index"><span id="slideNumber">01</span> / 03</span>
+    </section>
+    <section class="service-strip" aria-label="Maison Belle promises"><div><span>01</span> BRITISH BEAUTY FAVOURITES</div><div><span>02</span> A THOUGHTFUL EDIT</div><div><span>03</span> ISLANDWIDE DELIVERY</div><div><span>04</span> HERE TO HELP, ALWAYS</div></section>
+    <section class="promo-grid section-shell" id="offers">
+      <article class="promo-card promo-arrivals"><div><p class="eyebrow">JUST LANDED</p><h2>What's<br><em>new.</em></h2><p>Fresh finds for your beauty shelf.</p><a href="#new-arrivals" class="text-link">DISCOVER NEW ARRIVALS <span>↗</span></a></div></article>
+      <article class="promo-card promo-essentials"><div><p class="eyebrow">THE EVERYDAY EDIT</p><h2>Beauty<br><em>essentials.</em></h2><p>Little rituals. Lovely results.</p><a href="#collections" class="text-link">EXPLORE THE COLLECTION <span>↗</span></a></div></article>
+    </section>
+    <section class="product-section section-shell" id="trending">
+      <div class="section-heading"><div><p class="eyebrow">A BELLE FAVOURITE</p><h2>Trending <em>now.</em></h2></div><a class="text-link" href="#shop">VIEW ALL <span>↗</span></a></div>
+      <div class="carousel-wrap"><button class="carousel-arrow carousel-prev" type="button" data-scroll="trendingTrack" aria-label="Scroll products left">←</button><div class="product-track" id="trendingTrack" aria-label="Trending products"></div><button class="carousel-arrow carousel-next" type="button" data-scroll="trendingTrack" aria-label="Scroll products right">→</button></div>
+    </section>
+    <section class="collections-section section-shell" id="collections">
+      <div class="section-heading"><div><p class="eyebrow">A WORLD OF BEAUTY</p><h2>Find your <em>ritual.</em></h2></div><p>Thoughtful essentials for every little moment.</p></div>
+      <div class="collection-grid">
+        <a class="collection-tile collection-skincare" href="#shop" data-category-link="Skincare"><span>01 / THE SKIN EDIT</span><div><h3>Skincare</h3><span class="tile-link">SHOP NOW ↗</span></div></a>
+        <a class="collection-tile collection-makeup" href="#shop" data-category-link="Makeup"><span>02 / COLOUR & FINISH</span><div><h3>Makeup</h3><span class="tile-link">SHOP NOW ↗</span></div></a>
+        <a class="collection-tile collection-haircare" href="#shop" data-category-link="Haircare"><span>03 / GOOD HAIR DAYS</span><div><h3>Haircare</h3><span class="tile-link">SHOP NOW ↗</span></div></a>
+        <a class="collection-tile collection-body" href="#shop" data-category-link="Body Care"><span>04 / THE BODY RITUAL</span><div><h3>Body care</h3><span class="tile-link">SHOP NOW ↗</span></div></a>
+        <a class="collection-tile collection-accessories" href="#shop" data-category-link="Accessories"><span>05 / LITTLE EXTRAS</span><div><h3>Beauty accessories</h3><span class="tile-link">SHOP NOW ↗</span></div></a>
+      </div>
+    </section>
+    <section class="product-section section-shell section-tint" id="new-arrivals">
+      <div class="section-heading"><div><p class="eyebrow">FRESH ON THE SHELF</p><h2>New <em>arrivals.</em></h2></div><a class="text-link" href="#shop">VIEW ALL <span>↗</span></a></div>
+      <div class="carousel-wrap"><button class="carousel-arrow carousel-prev" type="button" data-scroll="newTrack" aria-label="Scroll products left">←</button><div class="product-track" id="newTrack" aria-label="New arrival products"></div><button class="carousel-arrow carousel-next" type="button" data-scroll="newTrack" aria-label="Scroll products right">→</button></div>
+    </section>
+    <section class="brand-note" id="brands"><p class="eyebrow">A CONSIDERED COLLECTION</p><h2 id="story">Good things, from<br><em>good names.</em></h2><p>From daily essentials to little luxuries, discover a thoughtful mix of beauty brands worth knowing.</p><a href="#shop" class="text-link">DISCOVER OUR BRANDS ↗</a></section>
+    <section class="product-section section-shell" id="best-sellers">
+      <div class="section-heading"><div><p class="eyebrow">LOVED FOR A REASON</p><h2>Best <em>sellers.</em></h2></div><a class="text-link" href="#shop">VIEW ALL <span>↗</span></a></div>
+      <div class="carousel-wrap"><button class="carousel-arrow carousel-prev" type="button" data-scroll="bestTrack" aria-label="Scroll products left">←</button><div class="product-track" id="bestTrack" aria-label="Best-selling products"></div><button class="carousel-arrow carousel-next" type="button" data-scroll="bestTrack" aria-label="Scroll products right">→</button></div>
+    </section>
+    <section class="shop-section section-shell" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">THE MAISON BELLE EDIT</p><h2>Beauty, <em>found.</em></h2></div><p>Browse the considered collection.</p></div>
+      <div class="shop-controls"><div class="category-filters" role="group" aria-label="Filter products by category"><button class="filter-chip is-active" type="button" data-filter="All">All products</button><button class="filter-chip" type="button" data-filter="Skincare">Skincare</button><button class="filter-chip" type="button" data-filter="Makeup">Makeup</button><button class="filter-chip" type="button" data-filter="Haircare">Haircare</button><button class="filter-chip" type="button" data-filter="Body Care">Body care</button><button class="filter-chip" type="button" data-filter="Accessories">Accessories</button></div>
+        <div class="select-filters"><label>Brand <select id="brandFilter"><option value="All">All brands</option></select></label><label>Sort <select id="sortFilter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label></div>
+      </div>
+      <p class="results-count" id="resultsCount" aria-live="polite"></p><div class="product-grid" id="productGrid"></div>
+    </section>
+    <section class="testimonial-section section-shell"><div class="section-heading"><div><p class="eyebrow">KIND WORDS, CLEARLY LABELLED</p><h2>A little love <em>note.</em></h2></div><p>Sample testimonials — replace with verified customer reviews before publishing.</p></div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=340&q=75" alt="" loading="lazy"><div><span class="sample-label">SAMPLE REVIEW</span><p class="stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“The little details made opening my parcel feel like a treat. Lovely, thoughtful service.”</blockquote><strong>Sample customer</strong><small>About the skincare edit</small></div></article>
+        <article class="testimonial-card"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=340&q=75" alt="" loading="lazy"><div><span class="sample-label">SAMPLE REVIEW</span><p class="stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“A lovely way to discover beauty favourites I usually have to search for.”</blockquote><strong>Sample customer</strong><small>About the curated collection</small></div></article>
+        <article class="testimonial-card"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=340&q=75" alt="" loading="lazy"><div><span class="sample-label">SAMPLE REVIEW</span><p class="stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“Beautifully packed and such a helpful team. My everyday routine feels special.”</blockquote><strong>Sample customer</strong><small>About the Maison Belle experience</small></div></article>
+      </div>
+    </section>
+    <section class="faq-section section-shell" id="faq"><div class="faq-intro"><p class="eyebrow">A FEW THINGS TO KNOW</p><h2>Good to <em>know.</em></h2><p>Our customer care team is happy to help with anything else.</p><a href="#footer" class="text-link">GET IN TOUCH ↗</a></div><div class="faq-list">
+      <details><summary>Are your products authentic?<span>+</span></summary><p>Placeholder: add verified supplier and product-authenticity information here before launch.</p></details>
+      <details><summary>Where are your products sourced from?<span>+</span></summary><p>Placeholder: add confirmed sourcing details and product-specific country-of-origin information where available.</p></details>
+      <details><summary>What payment methods are available?<span>+</span></summary><p>Placeholder: list your confirmed payment methods here before launch. Payment options are currently arranged directly when a WhatsApp order is placed.</p></details>
+      <details><summary>How long does delivery take?<span>+</span></summary><p>Placeholder: confirm delivery timelines for your service areas and add the expected dispatch or delivery estimates here.</p></details>
+      <details><summary>What is the delivery charge?<span>+</span></summary><p>Placeholder: confirm delivery coverage and charges before launch. The checkout currently uses the configurable delivery fee and free-delivery threshold set in script.js.</p></details>
+      <details><summary>How can I track my order?<span>+</span></summary><p>Placeholder: explain how customers will receive order updates or tracking details after you confirm your fulfilment process.</p></details>
+      <details><summary>What is your return policy?<span>+</span></summary><p>Placeholder: add your confirmed returns and exchanges policy here before accepting orders.</p></details>
+      <details id="faqPolicies"><summary>Where can I read your privacy policy and terms?<span>+</span></summary><p>Privacy and terms information is not yet published. Add your confirmed policies here before collecting customer details or accepting orders.</p></details>
+    </div></section>
+    <section class="newsletter-section"><div><p class="eyebrow">A NOTE FROM THE BELLE EDIT</p><h2>A little beauty<br>in your <em>inbox.</em></h2><p>Sign up for new arrivals, thoughtful edits and occasional little treats.</p></div><form class="newsletter-form" id="newsletterForm"><label for="newsletterEmail">YOUR EMAIL ADDRESS</label><div><input id="newsletterEmail" type="email" placeholder="you@example.com" required><button type="submit" aria-label="Subscribe to newsletter">SIGN ME UP ↗</button></div><small id="newsletterMessage">No spam, just lovely things. Newsletter sign-up is a demo until connected to your mailing list.</small></form></section>
   </main>
-  <footer><a class="wordmark" href="#home">MAISON <i>BELLE</i><small>BRITISH BEAUTY EDIT</small></a><p>Curated beauty. A little closer to home.</p><span>© <span id="year"></span> Maison Belle. Replace this demo brand before launch.</span></footer>
-  <div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>Your bag</h3><button id="cartClose" aria-label="Close bag">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">Your bag is waiting for something lovely.</p></div><div class="drawer-bottom"><div class="total"><span>Subtotal</span><strong id="cartTotal">Rs. 0</strong></div><p class="fine-print">Delivery charges, if applicable, will be confirmed on WhatsApp.</p><button class="dark-button full" id="checkout">ORDER VIA WHATSAPP ↗</button></div></aside>
-  <script src="script.js"></script>
-</body></html>
+  <footer class="site-footer" id="footer"><div class="footer-top"><div class="footer-brand"><a class="wordmark footer-wordmark" href="#home"><span>MAISON <i>BELLE</i></span><small>BRITISH BEAUTY, BEAUTIFULLY CURATED</small></a><p>A thoughtful edit of British beauty, brought closer to home.</p></div>
+      <div class="footer-column"><h3>ABOUT MAISON BELLE</h3><a href="#story">Our story</a><a href="#story">About us</a><a href="#footer" data-contact-link>Contact us</a></div>
+      <div class="footer-column"><h3>CUSTOMER SERVICE</h3><a href="#faq">Shipping information</a><a href="#faq">Returns & refunds</a><a href="#faqPolicies" data-policy-link>Privacy policy</a><a href="#faqPolicies" data-policy-link>Terms & conditions</a></div>
+      <div class="footer-column"><h3>QUICK LINKS</h3><a href="#shop">Shop all</a><a href="#new-arrivals">New arrivals</a><a href="#best-sellers">Best sellers</a><a href="#offers">Offers</a></div>
+      <div class="footer-column footer-contact"><h3>SAY HELLO</h3><a href="#" id="footerWhatsApp">WhatsApp ↗</a><a href="#" id="footerEmail">Email ↗</a><a href="#" data-social="instagram">Instagram ↗</a><a href="#" data-social="facebook">Facebook ↗</a></div>
+    </div><div class="footer-bottom"><span>© <span id="year"></span> Maison Belle. A little beauty, beautifully curated.</span><span>PRICES DISPLAYED IN SRI LANKAN RUPEES (LKR)</span></div></footer>
+  <a class="floating-whatsapp" id="floatingWhatsApp" href="#" aria-label="Contact Maison Belle on WhatsApp">WA</a>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="drawerTitle" aria-hidden="true"><div class="drawer-header"><div><p class="eyebrow">YOUR LITTLE FINDS</p><h2 id="drawerTitle">Shopping bag <span id="drawerCount">(0)</span></h2></div><button class="drawer-close" id="cartClose" type="button" aria-label="Close bag">×</button></div><div class="cart-items" id="cartItems"><p class="empty-bag">Your bag is waiting for something lovely.</p></div><div class="drawer-footer"><div class="delivery-note" id="deliveryNote"></div><div class="totals-row"><span>Subtotal</span><strong id="cartSubtotal">LKR 0</strong></div><div class="totals-row"><span>Delivery</span><strong id="deliveryCharge">LKR 0</strong></div><div class="totals-row grand-total"><span>Total</span><strong id="cartTotal">LKR 0</strong></div><form id="checkoutForm" class="checkout-form"><h3>Delivery details</h3><label for="customerName">Full name</label><input id="customerName" name="name" autocomplete="name" required><label for="customerPhone">Phone number</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required><label for="customerAddress">Delivery address</label><textarea id="customerAddress" name="address" autocomplete="street-address" rows="2" required></textarea><label for="customerDistrict">District</label><input id="customerDistrict" name="district" autocomplete="address-level2" required><label for="orderNotes">Order notes <span>(optional)</span></label><textarea id="orderNotes" name="notes" rows="2"></textarea><button class="button button-dark checkout-button" type="submit">CONTINUE TO WHATSAPP ↗</button></form></div></aside>
+  <section class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true"><button class="modal-close" id="modalClose" type="button" aria-label="Close product details">×</button><div id="productDetail"></div></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

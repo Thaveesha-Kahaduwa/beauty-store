@@ -1,32 +1,35 @@
-UK BEAUTY STORE — STARTER WEBSITE
+MAISON BELLE — BRITISH BEAUTY, BEAUTIFULLY CURATED
 
-FILES
-- index.html: website structure
-- styles.css: responsive luxury styling
-- script.js: product catalogue, filters, shopping bag and WhatsApp order flow
+PROJECT FILES
+- index.html: semantic storefront structure and page content
+- styles.css: responsive design system, layouts, components and dark theme
+- script.js: demo catalogue, filters, carousels, wishlist, cart and WhatsApp checkout
 
-OPEN LOCALLY
-1. Extract the ZIP.
-2. Open index.html in Chrome, Edge or Firefox.
+RUN LOCALLY
+1. Open a terminal in this project folder.
+2. Run: python3 -m http.server 8000
+3. Visit http://localhost:8000 in a browser.
 
-BEFORE PUBLISHING — IMPORTANT
-1. Open script.js.
-2. Replace STORE.whatsapp with your WhatsApp number in international format, digits only. Example Sri Lanka: 94771234567.
-3. Review the demo product list. Product prices, product descriptions and images are illustrative starter content, not verified live stock or confirmed supplier prices. Replace them with your actual products and correct prices.
-4. Replace the temporary brand name Maison Belle in index.html and script.js with your chosen business name.
-5. Replace the sample images with images you own or are licensed to use. Current images are remote Unsplash images and may not depict the exact products.
+BEFORE ACCEPTING REAL ORDERS
+1. Edit the STORE object at the top of script.js.
+2. Set whatsapp to your confirmed WhatsApp number in international format, digits only (no plus sign or spaces). It is intentionally blank until you provide the business number.
+3. Review freeDeliveryThreshold and deliveryCharge, and confirm the delivery terms in index.html.
+4. Replace all demo product names, brands, descriptions, prices and images in the products array with verified stock and business-approved details. Product prices and discounts are examples, not current offers.
+5. Add your confirmed email and official Instagram/Facebook profile URLs to STORE in script.js.
+6. Confirm the authenticity, sourcing, payment, delivery, returns, privacy and terms copy in the FAQ before publishing.
+7. The three testimonials are explicitly marked sample reviews. Replace them with genuine, permissioned customer reviews before presenting customer feedback as real.
+8. Newsletter signup is a front-end demonstration only. Connect it to a mailing-list provider before collecting subscriptions.
 
-CURRENT FUNCTIONALITY
-- Responsive homepage and product catalogue
-- Category filters
-- Add/remove items in shopping bag
-- Subtotal calculation
-- WhatsApp order message with item list and subtotal
+Images are remotely loaded from Unsplash and typography from Google Fonts. Confirm that the selected images suit the actual products and review the current license/usage terms before launch. The site itself has no build step, backend, paid service or exposed API key.
 
-NOT YET INCLUDED
-- Secure online payment processing
-- Database or admin login
-- Stock management, order history or automated delivery calculations
-- Customer accounts
+PUBLISH WITH VERCEL
+1. Push this project to a GitHub repository.
+2. In Vercel, choose Add New Project and import the repository.
+3. Select Other as the framework preset. Leave the build command and output directory empty; the static site is served directly from the project root.
+4. Deploy, then test the live URL on desktop and mobile. Verify product filters, search, cart persistence, delivery totals and WhatsApp checkout after adding the real business number.
 
-For the first launch, WhatsApp checkout is active once you set your number. Do not collect card details in WhatsApp or store them yourself. Add a supported payment gateway later if you want online payments.
+CHECKOUT AND DATA
+- The cart and wishlist are stored in the visitor's browser using localStorage.
+- Checkout gathers delivery details in the browser and composes an order in WhatsApp. It does not process payments or create a server-side order.
+- Delivery is calculated from the configurable order threshold and fee in script.js.
+- Do not collect card details in WhatsApp or store them yourself. Use a supported payment provider if online payments are needed.
