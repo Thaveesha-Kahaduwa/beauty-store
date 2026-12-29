@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Admin sign in — Maison Belle</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" defer></script>
+  <script src="../supabase-config.js" defer></script>
+  <script src="../supabase-client.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="admin-wordmark" href="../index.html">MAISON <i>BELLE</i><small>STORE ADMINISTRATION</small></a>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Sign in to<br><em>your store.</em></h1>
+    <p class="login-intro">The Maison Belle administration area is for authorised team members only.</p>
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="admin-button primary-button" type="submit">SIGN IN</button>
+    </form>
+    <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+    <a class="back-link" href="../index.html">← Return to Maison Belle</a>
+  </main>
+</body>
+</html>
