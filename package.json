@@ -1,0 +1,27 @@
+{
+  "name": "beauty-store",
+  "version": "1.0.0",
+  "description": "Static Maison Belle storefront with Supabase integration",
+  "main": "script.js",
+  "scripts": {
+    "build": "node scripts/build-config.js",
+    "check": "node --check script.js && node --check supabase-client.js && node --check scripts/build-config.js && node --check admin/login.js && node --check admin/dashboard.js",
+    "supabase:login": "supabase login",
+    "supabase:link": "supabase link --project-ref oqnbkqxluqjmsvybwdwz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thaveesha-Kahaduwa/beauty-store.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Thaveesha-Kahaduwa/beauty-store/issues"
+  },
+  "homepage": "https://github.com/Thaveesha-Kahaduwa/beauty-store#readme",
+  "devDependencies": {
+    "supabase": "3.8.0"
+  }
+}

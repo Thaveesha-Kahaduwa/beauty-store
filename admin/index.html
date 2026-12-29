@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Store administration — Maison Belle</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" defer></script>
+  <script src="../supabase-config.js" defer></script>
+  <script src="../supabase-client.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a class="admin-wordmark" href="../index.html">MAISON <i>BELLE</i><small>STORE ADMINISTRATION</small></a>
+      <p class="sidebar-label">YOUR STORE</p>
+      <nav class="sidebar-nav" aria-label="Administration">
+        <button class="sidebar-link is-active" data-page="dashboard">Overview</button>
+        <button class="sidebar-link" data-page="products">Products</button>
+        <button class="sidebar-link" data-page="products" data-add-product>Add new product <span>+</span></button>
+        <button class="sidebar-link" data-page="categories">Categories</button>
+        <button class="sidebar-link" data-page="brands">Brands</button>
+        <button class="sidebar-link" data-page="inventory">Inventory</button>
+        <button class="sidebar-link" data-page="orders">Orders</button>
+        <button class="sidebar-link" data-page="settings">Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="../index.html">← View public store</a><button class="sidebar-link logout-button" id="logoutButton" type="button">Sign out</button></div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><button class="admin-mobile-menu" id="adminMenuButton" type="button" aria-label="Open dashboard menu">☰</button><div><span class="eyebrow">MAISON BELLE · STORE ADMIN</span><h1 id="pageTitle">Overview</h1></div><div class="admin-user" id="adminUser">Checking access…</div></header>
+      <div class="admin-alert" id="adminAlert" role="status" aria-live="polite" hidden></div>
+      <section class="admin-view is-visible" id="view-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR STORE AT A GLANCE</p><h2>Welcome to your<br><em>beauty business.</em></h2></div><button class="admin-button primary-button" type="button" data-add-product>ADD A PRODUCT +</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Total products</span><strong id="statProducts">—</strong><small>In your catalogue</small></article>
+          <article class="stat-card"><span>Active products</span><strong id="statActive">—</strong><small>Visible in the store</small></article>
+          <article class="stat-card"><span>Categories</span><strong id="statCategories">—</strong><small>Active collections</small></article>
+          <article class="stat-card"><span>Brands</span><strong id="statBrands">—</strong><small>In your beauty edit</small></article>
+          <article class="stat-card"><span>Total orders</span><strong id="statOrders">—</strong><small>All recorded orders</small></article>
+          <article class="stat-card"><span>Pending orders</span><strong id="statPending">—</strong><small>Awaiting confirmation</small></article>
+          <article class="stat-card"><span>Recorded sales</span><strong id="statSales">—</strong><small>Paid orders only</small></article>
+          <article class="stat-card"><span>Low stock</span><strong id="statLowStock">—</strong><small>At or below your threshold</small></article>
+        </div>
+        <div class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">NEEDS A LOOK</p><h2>Low-stock products</h2></div><button class="text-action" type="button" data-go-page="inventory">VIEW INVENTORY ↗</button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Availability</th></tr></thead><tbody id="lowStockTable"></tbody></table></div></div>
+      </section>
+      <section class="admin-view" id="view-products">
+        <div class="section-toolbar"><div><p class="eyebrow">THE CATALOGUE</p><h2>Products</h2></div><button class="admin-button primary-button" type="button" data-add-product>ADD PRODUCT +</button></div>
+        <div class="filter-toolbar"><input id="productSearch" type="search" placeholder="Search name or SKU"><select id="productCategoryFilter"><option value="">All categories</option></select><select id="productBrandFilter"><option value="">All brands</option></select><select id="productStockFilter"><option value="">All stock</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select><select id="productStatusFilter"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+        <div class="admin-panel">        <div class="bulk-toolbar"><label><input id="selectAllProducts" type="checkbox"> Select all</label><span id="selectedProductsCount">0 selected</span><div><input id="bulkDiscount" type="number" min="0" max="90" step="1" placeholder="Discount %"><button id="applyBulkDiscount" class="admin-button" type="button">APPLY PRICE UPDATE</button></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Brand / category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+      </section>
+      <section class="admin-view" id="view-categories"><div class="section-toolbar"><div><p class="eyebrow">ORGANISE THE EDIT</p><h2>Categories</h2></div><button class="admin-button primary-button" data-add-category type="button">ADD CATEGORY +</button></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Category</th><th>Slug</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead><tbody id="categoriesTable"></tbody></table></div></div></section>
+      <section class="admin-view" id="view-brands"><div class="section-toolbar"><div><p class="eyebrow">THE NAMES WE LOVE</p><h2>Brands</h2></div><button class="admin-button primary-button" data-add-brand type="button">ADD BRAND +</button></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Brand</th><th>Country</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead><tbody id="brandsTable"></tbody></table></div></div></section>
+      <section class="admin-view" id="view-inventory"><div class="section-toolbar"><div><p class="eyebrow">STOCK, AT A GLANCE</p><h2>Inventory</h2></div></div><div class="filter-toolbar"><input id="inventorySearch" type="search" placeholder="Search products or SKU"><select id="inventoryAvailability"><option value="">All availability</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Current stock</th><th>Update quantity</th><th>Actions</th></tr></thead><tbody id="inventoryTable"></tbody></table></div></div><div class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">STOCK HISTORY</p><h2>Recent movements</h2></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Change</th><th>Reason</th><th>Date</th></tr></thead><tbody id="movementTable"></tbody></table></div></div></section>
+      <section class="admin-view" id="view-orders"><div class="section-toolbar"><div><p class="eyebrow">CUSTOMER ORDERS</p><h2>Orders</h2></div></div><div class="filter-toolbar"><input id="orderSearch" type="search" placeholder="Search order or customer"><select id="orderStatusFilter"><option value="">All order statuses</option><option>pending</option><option>confirmed</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></div><div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Products</th><th>Total</th><th>Payment</th><th>Order status</th><th>Update</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div></section>
+      <section class="admin-view" id="view-settings"><div class="section-toolbar"><div><p class="eyebrow">STORE PREFERENCES</p><h2>Settings</h2></div></div><form class="admin-panel settings-form" id="settingsForm"><label for="freeDeliveryThreshold">Complimentary delivery threshold (LKR)</label><input id="freeDeliveryThreshold" type="number" min="0" step="0.01" required><label for="deliveryFee">Standard delivery fee (LKR)</label><input id="deliveryFee" type="number" min="0" step="0.01" required><label for="lowStockThreshold">Low stock warning threshold</label><input id="lowStockThreshold" type="number" min="0" step="1" required><button class="admin-button primary-button" type="submit">SAVE SETTINGS</button><p class="settings-note">Checkout totals are recalculated and validated by the database when an order is submitted.</p></form></section>
+    </main>
+  </div>
+  <dialog class="admin-dialog" id="productDialog"><form id="productForm" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">THE CATALOGUE</p><h2 id="productDialogTitle">Add product</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button></div><input name="id" type="hidden"><div class="form-grid"><label>Product name<input name="name" maxlength="180" required></label><label>SKU<input name="sku" maxlength="80" required></label><label>Brand<select name="brand_id"><option value="">No brand</option></select></label><label>Category<select name="category_id"><option value="">No category</option></select></label><label>Original price (LKR)<input name="original_price" type="number" min="0" step="0.01" required></label><label>Selling price (LKR)<input name="selling_price" type="number" min="0" step="0.01" required></label><label>Stock quantity<input name="stock_quantity" type="number" min="0" step="1" required></label><label>Size<input name="size" maxlength="80"></label><label>Country of origin<input name="country_of_origin" maxlength="120"></label><label>URL slug<input name="slug" maxlength="180" required></label><label class="span-two">Short description<textarea name="short_description" rows="2" maxlength="320"></textarea></label><label class="span-two">Description<textarea name="description" rows="4"></textarea></label><label class="span-two">Main product image<input name="main_image" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="field-help">JPG, PNG, WebP or AVIF; maximum 10 MB.</span><span class="image-preview" id="mainImagePreview"></span></label><label class="span-two">Additional product images<input name="additional_images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><span class="field-help">New images are added to existing additional images.</span><span class="image-preview" id="additionalImagePreview"></span></label><div class="checkbox-row span-two"><label><input name="is_featured" type="checkbox"> Featured</label><label><input name="is_best_seller" type="checkbox"> Best seller</label><label><input name="is_new_arrival" type="checkbox"> New arrival</label><label><input name="is_active" type="checkbox" checked> Active</label></div></div><div class="dialog-actions"><button class="admin-button" type="button" data-close-dialog>Cancel</button><button class="admin-button primary-button" type="submit">SAVE PRODUCT</button></div></form></dialog>
+  <dialog class="admin-dialog compact-dialog" id="resourceDialog"><form id="resourceForm" method="dialog"><div class="dialog-heading"><div><p class="eyebrow" id="resourceKicker">STORE COLLECTION</p><h2 id="resourceTitle">Add category</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button></div><input name="id" type="hidden"><label>Name<input name="name" required maxlength="120"></label><label id="resourceSlugLabel">Slug<input name="slug" required maxlength="140"></label><div id="brandFields" hidden><label>Country<input name="country" maxlength="120"></label></div><label>Description<textarea name="description" rows="3"></textarea></label><label id="resourceImageLabel">Image or logo<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="image-preview" id="resourceImagePreview"></span></label><label><input name="is_active" type="checkbox" checked> Active</label><div class="dialog-actions"><button class="admin-button" type="button" data-close-dialog>Cancel</button><button class="admin-button primary-button" type="submit">SAVE</button></div></form></dialog>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>
